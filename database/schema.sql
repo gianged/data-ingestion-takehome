@@ -6,10 +6,10 @@ CREATE TABLE items (
     id uuid NOT NULL DEFAULT gen_random_uuid(),
     version bigint NOT NULL,
     name text NOT NULL,
-    desciption text NOT NULL DEFAULT '',
+    description text NOT NULL DEFAULT '',
     quantity int NOT NULL,
-    create_at timestampz NOT NULL DEFAULT now(),
-    update_at timestampz NOT NULL DEFAULT now(),
+    create_at timestamptz NOT NULL DEFAULT now(),
+    update_at timestamptz NOT NULL DEFAULT now(),
     --
     CONSTRAINT pk_items PRIMARY KEY (id),
     CONSTRAINT chk_item_version CHECK (version > 0),
