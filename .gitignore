@@ -1,0 +1,15 @@
+# complied files
+*.exe
+*.test
+*.out
+*.prof
+
+# env
+*.env
+!env.example
+
+# node (k6)
+node_modules/
+
+# logs
+*.log
