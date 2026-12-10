@@ -1,0 +1,29 @@
+services:
+  db:
+    image: postgres:17
+    environment:
+      POSTGRES_DB: app_db
+      POSTGRES_USER: giang
+      POSTGRES_PASSWORD: 12345
+    volumes:
+      - pgdata:/var/lib/postgresql/data
+      - ./database/schema.sql:/docker-entrypoint-initdb.d/schema.sql:ro
+    healthcheck:
+      test: ["CMD", "pg_isready", "-h", "127.0.0.1", "-p", "5432"]
+      interval: 5s
+      timeout: 10s
+      retries: 10
+
+  api:
+    build: .
+    enviroment:
+      PORT: "8080"
+      DATABASE_URL: postgres://giang:12345@db:5432/app_db?sslmode=disable
+    ports:
+      - "127.0.0.1:6969:8080"
+    depends_on:
+      db:
+        condition: service_healthy
+
+volumes:
+  pgdata:
