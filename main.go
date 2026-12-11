@@ -5,11 +5,23 @@ import (
 	"net/http"
 	"time"
 
-	"github.com/gianged/data-ingestion-takehome/routes"
+	"github.com/gianged/cdms-takehome/routes"
 )
 
 func main() {
+	if err := serviceRun(); err != nil {
+		log.Fatal(err)
+	}
+}
+
+func serviceRun() error {
 	cfg := loadConfig()
+
+	pool, err := conn(cfg.databaseUrl)
+	if err != nil {
+		return err
+	}
+	defer pool.Close()
 
 	mux := routes.Router()
 
@@ -21,8 +33,5 @@ func main() {
 
 	log.Printf("Listening on %s", server.Addr)
 
-	err := server.ListenAndServe()
-	if err != nil {
-		log.Fatalf("HTTP server on %s: %v", server.Addr, err)
-	}
+	return server.ListenAndServe()
 }

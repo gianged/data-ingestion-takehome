@@ -3,7 +3,8 @@ package main
 import "os"
 
 type config struct {
-	port string
+	port        string
+	databaseUrl string
 }
 
 func loadConfig() config {
@@ -11,5 +12,7 @@ func loadConfig() config {
 	if port == "" {
 		port = "6969"
 	}
-	return config{port: port}
+	return config{
+		port:        port,
+		databaseUrl: os.Getenv("DATABASE_URL")}
 }

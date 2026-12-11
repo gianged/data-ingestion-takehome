@@ -4,6 +4,7 @@ CREATE EXTENSION IF NOT EXISTS pgcrypto;
 
 CREATE TABLE items (
     id uuid NOT NULL DEFAULT gen_random_uuid(),
+    item_id uuid NOT NULL,
     version bigint NOT NULL,
     name text NOT NULL,
     description text NOT NULL DEFAULT '',

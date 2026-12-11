@@ -1,4 +1,4 @@
-module github.com/gianged/data-ingestion-takehome
+module github.com/gianged/cdms-takehome
 
 go 1.27
 
